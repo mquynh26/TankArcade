@@ -8,8 +8,7 @@ public class ObjectPoolManager : MonoBehaviour
 {
     public static ObjectPoolManager Instance { get; private set; }
  
-    [SerializeField]
-    private List<PoolData> pools = new();
+    [SerializeField] private List<PoolData> pools = new();
     private Dictionary<PoolType, List<Queue<GameObject>>> _poolDictionary;
     private Dictionary<GameObject, Queue<GameObject>> _objectToQueue;
  

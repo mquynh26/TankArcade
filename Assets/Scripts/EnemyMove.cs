@@ -18,7 +18,7 @@ public class EnemyMove : MonoBehaviour
     [SerializeField] private GameObject enemyBase;
     private Vector3 _startPosition;
     private Quaternion _startRotation;
-    private float _direction = 1f;
+    private float _direction;
 
     private void Awake()
     {

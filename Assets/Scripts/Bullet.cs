@@ -7,7 +7,6 @@ public class Bullet : MonoBehaviour
 {
     private TurretData _turretData;
     private Rigidbody2D _rb;
-    private Vector2 _posSpawn;
 
     void Awake()
     {
@@ -19,19 +18,14 @@ public class Bullet : MonoBehaviour
         _turretData = turretData;
         if (gameObject.CompareTag("BulletEnemy1") || gameObject.CompareTag("BulletEnemy2") )
         {
-            _rb.velocity = (Vector2)transform.up * turretData.bulletSpeed + Vector2.down * PlatMap.Speed;
+            _rb.linearVelocity = (Vector2)transform.up * turretData.bulletSpeed + Vector2.down * PlatMap.Speed;
         }
         else
         {
-            _rb.velocity = (Vector2)transform.up * turretData.bulletSpeed;
+            _rb.linearVelocity = (Vector2)transform.up * turretData.bulletSpeed;
         }
     }
-
-    private void OnEnable()
-    {
-        _posSpawn = transform.position;
-    }
-
+    
     public void ReturnPool()
     {
         if(_turretData == null) return;
